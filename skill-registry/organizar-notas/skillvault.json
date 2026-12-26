@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "slug": "organizar-notas",
+  "title": "Organizar notas",
+  "version": "1.0.0",
+  "locale": "pt-BR",
+  "category": "produtividade",
+  "tags": ["notas", "reunioes", "tarefas"],
+  "type": "instruction",
+  "difficulty": "beginner",
+  "author": "SkillVault",
+  "license": "CC-BY-4.0",
+  "provenance": "Conteúdo original do SkillVault elaborado com assistência de IA e aprovado pelo responsável em 26/12/2026.",
+  "parameters": [],
+  "dependencies": [],
+  "permissions": [],
+  "compatibility": [
+    {"tool": "Assistente de texto", "mode": "manual", "status": "não testado"}
+  ],
+  "limitations": [
+    "Usa somente as notas fornecidas. Não consulta arquivos externos nem executa tarefas.",
+    "Confira decisões, nomes e prazos antes de compartilhar o resultado."
+  ],
+  "usage_examples": [
+    "Organize as notas da feira e destaque o que ainda não foi decidido.",
+    "Separe as decisões da reunião das sugestões e liste os prazos informados."
+  ],
+  "requires_confirmation": false
+}

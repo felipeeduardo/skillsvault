@@ -16,6 +16,7 @@ services:
     build: ./backend
     environment:
       POSTGRES_HOST: db
+      SV_LOCAL_HTTP: "1"
       POSTGRES_USER: ${POSTGRES_USER:?}
       POSTGRES_DB: ${POSTGRES_DB:?}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
@@ -30,6 +31,8 @@ services:
       retries: 12
   web:
     build: ./frontend
+    environment:
+      API_URL: http://api:8000/api/v1
     ports: ["127.0.0.1:3000:3000"]
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1))"]

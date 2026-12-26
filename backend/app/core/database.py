@@ -17,6 +17,7 @@ engine = create_engine(
         port=int(os.getenv("POSTGRES_PORT", "5432")),
         database=os.environ["POSTGRES_DB"],
     ),
+    hide_parameters=True,
     pool_timeout=3,
     connect_args={"connect_timeout": 3, "options": "-c statement_timeout=3000"},
 )

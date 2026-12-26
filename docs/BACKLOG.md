@@ -6,11 +6,43 @@
 
 | ID | Estado | Evidência e pendências |
 |---|---|---|
-| SV-001 | Em andamento | Revisados os 11 documentos e ADR-001 a ADR-005. Falta o aceite do responsável sobre prioridades e pendências abaixo. |
+| SV-001 | Validado | Revisados os 11 documentos e ADR-001 a ADR-005. Responsável autorizou o avanço para a Fase 1. As decisões editoriais em aberto continuam listadas abaixo. |
 | SV-002 | Validado localmente | API e web saudáveis no Compose, dois GETs de saúde com HTTP 200 e teste da página aprovado. |
-| SV-003 | Validado localmente | PostgreSQL 17 vazio migrado até 0001, alembic check sem diferenças, 2 testes Python e 1 web aprovados, Ruff, Pyright, ESLint, TypeScript e builds aprovados. Workflow configurado, execução remota pendente. |
+| SV-003 | Validado | PostgreSQL 17 vazio migrado até 0001, alembic check sem diferenças, 2 testes Python e 1 web aprovados, Ruff, Pyright, ESLint, TypeScript e builds aprovados. O responsável confirmou a execução bem-sucedida do workflow no GitHub Actions. |
 
-A passagem para a Fase 1 aguarda aprovação. SV-004 em diante permanecem planejados.
+## Fase 1 — Library
+
+O responsável confirmou as validações da entrega anterior e autorizou a continuidade.
+M1 atingido localmente em 26/12/2026. O responsável aprovou a publicação de
+[Organizar notas 1.0.0](REVISAO_ORGANIZAR_NOTAS.md), de autoria SkillVault, sob CC BY 4.0.
+Compatibilidade com ferramentas externas permanece não testada.
+
+| ID | Estado | Evidência e pendências |
+|---|---|---|
+| SV-004 | Validado localmente | Migração 0002, índices, chaves estrangeiras e teste de unicidade no PostgreSQL. |
+| SV-005 | Validado localmente | Validação local de diretório, YAML, manifesto, caminhos, limites e SHA-256. Pacote aprovado conferido contra a versão e o checksum registrados. |
+| SV-007 | Validado localmente | Busca combinada, paginação e isolamento de versões por estado cobertos no PostgreSQL. |
+| SV-008 | Homologado localmente | Início, catálogo, filtros e detalhes implementados. Busca e filtros verificados via HTTP. O responsável homologou a experiência publicada. A avaliação formal de acessibilidade continua em SV-021. |
+| SV-009 | Validado localmente | Downloads da versão aprovada pelo Next.js conferidos contra o pacote original em prompt, Markdown e ZIP. |
+
+Por decisão do responsável, SV-006 e SV-011 ficam na Fase 2 e apenas a primeira skill aprovada foi publicada localmente. Dados sintéticos ficam restritos aos testes com rollback. Demais itens planejados.
+
+## Fase 2 — Conta e administração editorial
+
+A Fase 1 foi homologada pelo responsável em 26/12/2026. O primeiro incremento
+da Fase 2 cobre [SV-011](AUTH.md). Cadastro, login, logout, sessões, limites,
+recuperação assistida e controles de papéis foram testados localmente.
+O responsável homologou SV-011 e SV-006 e autorizou o avanço para SV-012.
+
+| ID | Estado | Evidência e pendências |
+|---|---|---|
+| SV-011 | Homologado localmente | Conta e sessão validadas pelo responsável. |
+| SV-006 | Homologado localmente | API e painel editorial, provisionamento local, migração 0004 e auditoria. Testes de permissões, publicação, versões e revogação com rollback. Painel validado pelo responsável. |
+| SV-012 | Homologado localmente | Migração 0005, biblioteca privada, inclusão e remoção idempotentes. Testes com duas contas, mudança de versão pública e revogação. Interface homologada pelo responsável. Cópias privadas seguem em SV-016. |
+| SV-013 | Homologado localmente | Formulário público, quatro tipos de campo, padrões, limites e prévia temporária. Exemplo separado do catálogo por escolha do responsável. Prévia da versão 1.0.0 idêntica ao prompt original e ZIP preservado no teste parametrizado. O responsável homologou o Builder. |
+| SV-014 | Homologado localmente | Editor temporário, validação do cabeçalho YAML, prévia isolada e cópia de Markdown. Prévia de Organizar notas conferida no navegador. Editor homologado pelo responsável. Persistência privada prevista na SV-016. |
+| SV-015 | Homologado localmente | Composição com ou sem skill, seleção de blocos, parâmetros tipados, prévia editável, cópia e download Markdown. Composição e download homologados pelo responsável. |
+| SV-016 | Validado localmente | Migração 0006 e cópias privadas com versão de origem, edição, exportação, exclusão e controle de revisão. Isolamento entre contas validado com rollback. Ciclo HTTP dos três formatos verificado com conta sintética removida ao final. Homologação visual pendente. |
 
 ## Prioridades e dependências
 
@@ -54,7 +86,7 @@ A passagem para a Fase 1 aguarda aprovação. SV-004 em diante permanecem planej
 
 ## Ordem de execução sugerida
 
-Sprint 0: 001–003. Sprint 1: 004, 005, 007, 008, 009 e 011 em função das dependências; 017 pode começar após 005. Sprint 2: 006, 010, 012–015 e início de 018. Sprint 3: 016, 018–022. Uma sprint pode ser replanejada conforme esforço real; não iniciar 022 com pendências críticas. Itens P1/F somente após gate do MVP e aprovação de prioridade.
+Sprint 0: 001–003. Sprint 1: 004, 005, 007, 008 e 009 em função das dependências; 017 pode começar após 005. Sprint 2: 011, 006, 010, 012–015 e início de 018. Sprint 3: 016, 018–022. Uma sprint pode ser replanejada conforme esforço real; não iniciar 022 com pendências críticas. Itens P1/F somente após gate do MVP e aprovação de prioridade.
 
 ## Templates de tarefa
 
@@ -64,7 +96,7 @@ Cada tarefa deve ter objetivo, requisito associado, prioridade, dependências, e
 
 - Aprovar domínio, identidade visual e nomenclatura editorial (sem alegar verificação de registro/marca).
 - Confirmar distribuição das 30 skills e licença própria inicial.
-- Versões da fundação fixadas nos lockfiles. Definir estratégia de sessão na etapa de autenticação.
+- Versões da fundação fixadas nos lockfiles. Sessões opacas em PostgreSQL implementadas para desenvolvimento local.
 - Aprovar retenção, política de privacidade e contatos operacionais.
 - Definir ferramentas de IA prioritárias para verificação real de compatibilidade.
 - Após MVP: escolher provedor WhatsApp, validar custos, política de OAuth e modo MCP.
