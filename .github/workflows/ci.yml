@@ -1,0 +1,45 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+      - name: Ambiente isolado
+        run: |
+          sed "s/troque_por_uma_senha_local/$(openssl rand -hex 24)/" .env.example > .env
+          docker compose up -d --wait db
+      - name: Backend
+        working-directory: backend
+        env:
+          UV_ENV_FILE: ../.env
+        run: |
+          uv sync --locked
+          uv run ruff check .
+          uv run pyright
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run pytest -q
+      - name: Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+      - name: Build e testes HTTP
+        run: |
+          docker compose up --build -d --wait
+          curl -fsS http://127.0.0.1:8000/api/v1/health/live
+          curl -fsS http://127.0.0.1:8000/api/v1/health/ready
+          npm --prefix frontend test
+      - if: always()
+        run: docker compose down
